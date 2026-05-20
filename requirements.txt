@@ -1,8 +1,14 @@
-fastapi
-uvicorn
-streamlit
-scikit-learn
-pandas
-numpy
-python-multipart
-pydantic
+# FastAPI backend
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+pydantic==2.9.2
+
+# ML / Data
+scikit-learn==1.5.2
+pandas==2.2.3
+numpy==1.26.4
+joblib==1.4.2
+
+# NOTE: The deprecated Streamlit frontend (frontend/app.py) has been removed.
+# See issue #8 — that directory should be cleaned up in a follow-up PR.

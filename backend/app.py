@@ -1,13 +1,13 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 import joblib
 import numpy as np
 import os
 from typing import List
 
-app = FastAPI(title="Health Prediction API", description="API for Diabates, Heart, and Kidney Disease Prediction")
+app = FastAPI(title="Health Prediction API", description="API for Diabetes, Heart, and Kidney Disease Prediction")
 
 app.add_middleware(
     CORSMiddleware,
@@ -43,33 +43,60 @@ kidney_scaler = load_pkl("kidney_scaler.pkl")
 
 
 class DiabetesInput(BaseModel):
-    glucose: float
-    bmi: float
-    age: float
-    insulin: float
+    """Input model for diabetes prediction with clinically valid field ranges."""
+    glucose: float = Field(..., ge=0, le=500,
+        description="Plasma glucose concentration (mg/dL). Range: 0–500.")
+    bmi: float = Field(..., ge=0, le=100,
+        description="Body Mass Index (kg/m²). Range: 0–100.")
+    age: float = Field(..., ge=1, le=120,
+        description="Age in years. Range: 1–120.")
+    insulin: float = Field(..., ge=0, le=900,
+        description="2-Hour serum insulin (μU/mL). Range: 0–900.")
+
 
 class HeartInput(BaseModel):
-    age: float
-    resting_blood_pressure: float
-    cholestoral: float
-    max_heart_rate: float
-    oldpeak: float
-    sex: str
-    chest_pain_type: str
-    fasting_blood_sugar: str
-    rest_ecg: str
-    exercise_induced_angina: str
-    slope: str
-    vessels_colored_by_flourosopy: str
-    thalassemia: str
+    """Input model for heart disease prediction with clinically valid field ranges."""
+    age: float = Field(..., ge=1, le=120,
+        description="Age in years. Range: 1–120.")
+    resting_blood_pressure: float = Field(..., ge=50, le=250,
+        description="Resting blood pressure (mm Hg). Range: 50–250.")
+    cholestoral: float = Field(..., ge=100, le=600,
+        description="Serum cholesterol (mg/dl). Range: 100–600.")
+    max_heart_rate: float = Field(..., ge=60, le=220,
+        description="Maximum heart rate achieved (bpm). Range: 60–220.")
+    oldpeak: float = Field(..., ge=0, le=10,
+        description="ST depression induced by exercise relative to rest. Range: 0–10.")
+    sex: str = Field(..., description="Patient sex: 'Male' or 'Female'.")
+    chest_pain_type: str = Field(...,
+        description="Chest pain type: 'Typical angina', 'Atypical angina', 'Non-anginal pain', or 'Asymptomatic'.")
+    fasting_blood_sugar: str = Field(...,
+        description="Fasting blood sugar category: 'Lower than 120 mg/ml' or 'Greater than 120 mg/ml'.")
+    rest_ecg: str = Field(...,
+        description="Resting ECG results: 'Normal', 'ST-T wave abnormality', or 'Left ventricular hypertrophy'.")
+    exercise_induced_angina: str = Field(...,
+        description="Exercise induced angina: 'Yes' or 'No'.")
+    slope: str = Field(...,
+        description="Slope of the peak exercise ST segment: 'Upsloping', 'Flat', or 'Downsloping'.")
+    vessels_colored_by_flourosopy: str = Field(...,
+        description="Number of major vessels colored by fluoroscopy: 'Zero', 'One', 'Two', or 'Three'.")
+    thalassemia: str = Field(...,
+        description="Thalassemia type: 'No', 'Normal', 'Fixed Defect', or 'Reversable Defect'.")
+
 
 class KidneyInput(BaseModel):
-    age: float
-    bp: float
-    bgr: float
-    bu: float
-    sc: float
-    hemo: float
+    """Input model for kidney disease prediction with clinically valid field ranges."""
+    age: float = Field(..., ge=1, le=120,
+        description="Age in years. Range: 1–120.")
+    bp: float = Field(..., ge=50, le=180,
+        description="Blood pressure (mm/Hg). Range: 50–180.")
+    bgr: float = Field(..., ge=50, le=500,
+        description="Blood glucose random (mg/dl). Range: 50–500.")
+    bu: float = Field(..., ge=0, le=400,
+        description="Blood urea (mg/dl). Range: 0–400.")
+    sc: float = Field(..., ge=0.0, le=50.0,
+        description="Serum creatinine (mg/dl). Range: 0.0–50.0.")
+    hemo: float = Field(..., ge=3.0, le=25.0,
+        description="Hemoglobin (g/dl). Range: 3.0–25.0.")
 
 
 def get_prediction(lr_model, rf_model, scaler, feature_array):
