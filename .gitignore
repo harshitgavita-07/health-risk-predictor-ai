@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+
+# ML model artifacts (large binary files — regenerate from notebooks)
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+
+# Jupyter notebooks — checkpoints and metadata
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Data files (potentially sensitive patient data)
+*.csv
+*.xls
+*.xlsx
+*.json
+!package.json
+!package-lock.json
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TesterArmy artifacts
+.testerarmy/
+
+# Logs
+*.log
+logs/
+
+# Coverage
+.coverage
+htmlcov/

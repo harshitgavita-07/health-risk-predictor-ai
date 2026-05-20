@@ -1,8 +1,18 @@
-fastapi
-uvicorn
-streamlit
-scikit-learn
-pandas
-numpy
-python-multipart
-pydantic
+# Health Risk Predictor AI — pinned dependencies (May 2026)
+# Run `pip install -r requirements.txt` to reproduce exact environment.
+# Update versions deliberately — never auto-upgrade in production.
+
+# Web framework
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+
+# ML / data science
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==1.26.4
+joblib==1.4.2
+
+# API utilities
+python-multipart==0.0.20
+pydantic==2.11.4
+

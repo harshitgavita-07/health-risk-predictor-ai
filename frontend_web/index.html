@@ -15,7 +15,12 @@
 <body>
     <div class="app-container">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
+            <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
             <h2 class="sidebar-title">VitalScan AI</h2>
             <div class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
                 <span id="theme-icon">☀️</span> Light Mode
@@ -442,5 +447,6 @@
     </div>
 
     <script src="script.js"></script>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
 </body>
 </html>

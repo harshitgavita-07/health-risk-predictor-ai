@@ -1799,3 +1799,143 @@ tr:hover {
 .light-mode .rr-tip-title { color: #374151; }
 .light-mode .rr-tip-body { color: #4b5563; }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   Fix #12 — Mobile Responsiveness & Hamburger Menu Navigation
+   Issue: https://github.com/Arayana-sood/health-risk-predictor-ai/issues/12
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Hamburger button — hidden on desktop */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 32px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+    top: 1.2rem;
+    right: 1rem;
+    z-index: 1100;
+}
+
+.hamburger-bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: var(--text-primary, #e2e8f0);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animated open state */
+.hamburger.open .hamburger-bar:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+.hamburger.open .hamburger-bar:nth-child(2) { opacity: 0; }
+.hamburger.open .hamburger-bar:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+
+/* Overlay — blocks main content when sidebar is open on mobile */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 900;
+}
+.sidebar-overlay.active { display: block; }
+
+/* ── Mobile breakpoint: ≤768px ─────────────────────────────── */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    /* Sidebar slides in from left, hidden by default */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 260px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+        padding-top: 3.5rem;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* Show hamburger on mobile */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Main content takes full width */
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+    }
+
+    /* Profile bar wraps on small screens */
+    .profile-bar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    /* Prediction cards stack vertically */
+    .predict-card-grid,
+    .landing-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* Risk meter adapts */
+    .risk-meter-container {
+        width: 100%;
+    }
+
+    /* Reduce hero text on mobile */
+    .landing-title {
+        font-size: 1.8rem;
+    }
+
+    .landing-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Adjust result cards */
+    .result-card {
+        width: 100%;
+    }
+
+    /* Table overflow on small screens */
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* ── Extra-small: ≤480px ───────────────────────────────────── */
+@media (max-width: 480px) {
+    .landing-cta-row {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .landing-btn-primary,
+    .landing-btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+}

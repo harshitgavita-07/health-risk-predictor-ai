@@ -924,3 +924,42 @@ function getBotResponse(input) {
     // Catch-all
     return "🤔 I'm not sure about that specific query. Try asking about a <b>medical term</b> (like 'What is BMI?' or 'What is Thalassemia?') or ask for a <b>health tip</b> (like 'Give me a heart health tip'). I'm always learning! 🩺";
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Fix #12 — Mobile Hamburger Menu Navigation
+   Issue: https://github.com/Arayana-sood/health-risk-predictor-ai/issues/12
+   ═══════════════════════════════════════════════════════════════ */
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const btn     = document.getElementById('hamburger-btn');
+    const overlay = document.getElementById('sidebar-overlay');
+    const isOpen  = sidebar.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen);
+    overlay.classList.toggle('active', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const btn     = document.getElementById('hamburger-btn');
+    const overlay = document.getElementById('sidebar-overlay');
+    sidebar.classList.remove('open');
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Close sidebar when a nav button is tapped on mobile
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        if (window.innerWidth <= 768) closeSidebar();
+    });
+});
+
+// Close sidebar on resize back to desktop
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeSidebar();
+});
